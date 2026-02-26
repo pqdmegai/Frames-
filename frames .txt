@@ -1,0 +1,53 @@
+Melee = Value
+ end})
+ StatsTab:AddToggle({Name = "Defense", Flag = "Stats/SelectDefense", Callback = 
+function(Value)
+ Defense = Value
+ end})
+ StatsTab:AddToggle({Name = "Sword", Flag = "Stats/SelectSword", Callback = 
+function(Value)
+ Sword = Value
+ end})
+ StatsTab:AddToggle({Súng = "Gun", Flag = "Stats/SelectGun", Callback = 
+function(Value)
+ Gun = Value
+ end})
+ StatsTab:AddToggle({Trái = "Demon Fruit", Flag = "Stats/SelectDemonFruit", 
+Callback = function(Value)
+ DemonFruit = Value
+ end})
+end
+local Teleport = Window:MakeTab({"Teleport", "Locate"})
+local Visual = Window:MakeTab({"Visual", "User"})
+local Shop = Window:MakeTab({"Shop", "ShoppingCart"})
+local Misc = Window:MakeTab({"Misc", "Settings"})
+MainFarm:AddDropdown({
+ Name = "Farm Tool",
+ Options = {"Melee", "Sword", "Blox Fruit"},
+ Default = {"Melee"},
+ Flag = "Main/FarmTool",
+ Callback = function(Value)
+ getgenv().FarmTool = Value
+ end
+})
+if PlayerLevel.Value >= MaxLavel and Sea3 then
+ MainFarm:AddToggle({
+ Name = "Start Multi Farm < BETA >",
+ Callback = function(Value)
+ table.foreach(AFKOptions, function(_,Val)
+ task.spawn(function()
+ Val:Set(Value)
+ end)
+ end)
+ end
+ })
+end
+MainFarm:AddSection({"Farm"})
+MainFarm:AddToggle({"Auto Farm Level", false, function(Value)
+ getgenv().AutoFarm_Level = Value;AutoFarm_Level()
+end, Description = "Lavel Farm"})
+MainFarm:AddToggle({"Auto Farm Nearest", false, function(Value)
+ getgenv().AutoFarmNearest = Value;AutoFarmNearest()
+end})
+if Sea3 then
+ table.insert(AFKOptions, MainFarm:AddToggle({"Auto Pirates Sea", false
